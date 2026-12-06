@@ -23,6 +23,8 @@ module  CPU (
     input   [15:0]  irq_addr    //  Interrupt vector address
 );
 
+parameter   MAP_REGS = 1'b1;        //  Map R0-R31 to data space 0x0000-0x001F
+
 //----------------------------------------------------------------------
 //  Internal Nets
 //----------------------------------------------------------------------
@@ -92,6 +94,9 @@ wire        sr_cf;
 wire        sr_zf;
 wire        sr_tf;
 wire        sr_if;
+wire[4:0]   rf_addr_m;
+wire[7:0]   rf_rdata_m;
+wire        rf_we_m;
 
 //----------------------------------------------------------------------
 //  Program Counter and Instruction Decoder
@@ -242,7 +247,7 @@ PmCont PMC (
     .lpm_data_en(lpm_data_en)   //  (o) LPM instruction load data enable
 );
 
-DmCont DMC (
+DmCont #(.MAP_REGS(MAP_REGS)) DMC (
     .clock      (clock      ),  //  (i) Master clock
     .reset      (reset      ),  //  (i) Active high asynchronous reset
     .dm_rdata   (dm_rdata   ),  //  (i) Data SRAM read data
@@ -273,7 +278,10 @@ DmCont DMC (
     .mm_io_wdata(mm_io_wdata),  //  (o) Memory mapped I/O write data
     .mm_io_rdata(mm_io_rdata),  //  (o) Memory mapped I/O read data
     .mm_rdata   (mm_rdata   ),  //  (o) Data memory space read data
-    .mm_rdata_en(mm_rdata_en)   //  (o) Data memory space read data enable
+    .mm_rdata_en(mm_rdata_en),  //  (o) Data memory space read data enable
+    .rf_rdata_m (rf_rdata_m ),  //  (i) Mapped register read data
+    .rf_addr_m  (rf_addr_m  ),  //  (o) Mapped register address
+    .rf_we_m    (rf_we_m    )   //  (o) Mapped register write enable
 );
 
 //----------------------------------------------------------------------
@@ -315,7 +323,11 @@ RegFile RF (
     .raddr_a    (rf_raddr_a ),  //  (i) Port A read address
     .raddr_b    (rf_raddr_b ),  //  (i) Port B read address
     .rdata_a    (rf_rdata_a ),  //  (o) Port A read data
-    .rdata_b    (rf_rdata_b )   //  (o) Port B read data
+    .rdata_b    (rf_rdata_b ),  //  (o) Port B read data
+    .addr_m     (rf_addr_m  ),  //  (i) Data space mapped access address
+    .wdata_m    (mm_io_wdata),  //  (i) Data space mapped write data
+    .we_m       (rf_we_m    ),  //  (i) Data space mapped write enable
+    .rdata_m    (rf_rdata_m )   //  (o) Data space mapped read data
 );
 
 SregAndSp SAS (

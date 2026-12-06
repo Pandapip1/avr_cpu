@@ -36,6 +36,7 @@ $run_sim fn14
 $run_sim fn15
 $run_sim fn16
 $run_sim fn17
+$run_sim fn18
 $run_sim fn20
 $run_sim fn21
 $run_sim fn22

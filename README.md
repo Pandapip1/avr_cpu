@@ -53,7 +53,8 @@ Data memory map is as follows. Internal register file is not mapped.
 	0x0020-0x00FF  I/O register
 	0x0100-0xFFFF  Data SRAM
 
-Stack pointer reset value is defined by parameter *CPU.SAS.SP_RESET*.
+Stack pointer reset value is defined by parameter *CPU.SP_RESET*
+(RAMEND of the target part, e.g. *0x8FF* for the ATmega328P).
 Its default value is *0x4FF*.
 
 

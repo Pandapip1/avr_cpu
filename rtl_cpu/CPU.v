@@ -23,6 +23,8 @@ module  CPU (
     input   [15:0]  irq_addr    //  Interrupt vector address
 );
 
+parameter   SP_RESET = 16'h4ff;     //  Stack Pointer Reset Value (RAMEND of the part)
+
 //----------------------------------------------------------------------
 //  Internal Nets
 //----------------------------------------------------------------------
@@ -318,7 +320,7 @@ RegFile RF (
     .rdata_b    (rf_rdata_b )   //  (o) Port B read data
 );
 
-SregAndSp SAS (
+SregAndSp #(.SP_RESET(SP_RESET)) SAS (
     .clock      (clock      ),  //  (i) Master clock
     .reset      (reset      ),  //  (i) Active high asynchronous reset
     .ir         (ir         ),  //  (i) Instruction word

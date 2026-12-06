@@ -37,6 +37,7 @@ Indicate the expected connection.
 Interrupt controller, I/O registers, and peripherals are created by the user.
 *irq_ack* is high for one clock when the core accepts the request at *irq_addr*;
 the interrupt controller can use it to clear the flag of that request.
+*irq_addr* is sampled in that clock and may change afterwards.
 
 ![CPU connection diagram](cpu_connect.png)
 

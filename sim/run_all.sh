@@ -56,6 +56,7 @@ $run_sim fn44
 $run_sim fn45
 $run_sim fn46
 $run_sim fn47
+$run_sim fn48
 $run_sim fn50
 $run_sim fn51
 $run_sim fn52

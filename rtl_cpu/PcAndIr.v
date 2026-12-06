@@ -110,9 +110,10 @@ assign  pc_mx_alu = (op_jmp  & (cycle == 2'd1))
                   | (op_brbs & (cycle == 2'd0) &  sreg[ir[2:0]])
                   | (op_brbc & (cycle == 2'd0) & ~sreg[ir[2:0]]);
 
-assign  pc_mx_ret_l = (op_ret  & (cycle == 2'd1))
+//  Return address popped high byte first (pushed low byte first)
+assign  pc_mx_ret_h = (op_ret  & (cycle == 2'd1))
                     | (op_reti & (cycle == 2'd1));
-assign  pc_mx_ret_h = (op_ret  & (cycle == 2'd2))
+assign  pc_mx_ret_l = (op_ret  & (cycle == 2'd2))
                     | (op_reti & (cycle == 2'd2));
 
 //  Branch Control (false condition timing)

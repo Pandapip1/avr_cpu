@@ -32,8 +32,13 @@ module  DmCont (
     output      [7:0]   mm_io_wdata,    //  Memory mapped I/O write data
     output      [7:0]   mm_io_rdata,    //  Memory mapped I/O read data
     output      [7:0]   mm_rdata,       //  Data memory space read data
-    output  reg         mm_rdata_en     //  Data memory space read data enable
+    output  reg         mm_rdata_en,    //  Data memory space read data enable
+    input       [7:0]   rf_rdata_m,     //  Mapped register read data
+    output      [4:0]   rf_addr_m,      //  Mapped register address
+    output              rf_we_m         //  Mapped register write enable
 );
+
+parameter   MAP_REGS = 1'b1;    //  Map R0-R31 to data space 0x0000-0x001F
 
 //----------------------------------------------------------------------
 //  Internal Nets
@@ -72,6 +77,9 @@ wire        mm_wd_bsc;
 reg         mm_sp_l_re;
 reg         mm_sp_h_re;
 reg         mm_sreg_re;
+wire        ac_rf_en;
+reg         mm_rf_re;
+reg [7:0]   mm_rf_rdata;
 
 //  Decoded Opcode Renaming
 `include "OpNumber.v"
@@ -155,6 +163,16 @@ assign  mm_post_op  = op_ldxi   //  LD   Rd,X+
 
 
 assign  mm_op = mm_pre_op | mm_post_op;
+
+//  Register File Mapped to 0x0000-0x001F
+assign  ac_rf_en = MAP_REGS & mm_op & (mm_addr[15:5] == 11'h000);
+assign  rf_addr_m = mm_addr[4:0];
+assign  rf_we_m = ac_rf_en & tim_dm_we;
+
+always @(posedge clock) begin
+    mm_rf_re <= ac_rf_en & tim_dm_re;
+    mm_rf_rdata <= rf_rdata_m;
+end
 
 //----------------------------------------------------------------------
 //  Multiplex Memory Mapped I/O and I/O Direct
@@ -278,7 +296,8 @@ assign  mm_io_rdata = (io_re      ? io_rdata : 8'h00)
                     | (mm_sreg_re ? sreg     : 8'h00);
 
 assign  mm_rdata = mm_io_rdata
-                 | (dm_re ? dm_rdata : 8'h00);
+                 | (dm_re ? dm_rdata : 8'h00)
+                 | (mm_rf_re ? mm_rf_rdata : 8'h00);
 
 always @(posedge clock) begin
     mm_rdata_en <= tim_dm_re;

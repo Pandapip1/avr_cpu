@@ -47,9 +47,11 @@ Block Diagram
 Notices
 -------
 
-Data memory map is as follows. Internal register file is not mapped.
+Data memory map is as follows. The register file is mapped at 0x0000-0x001F
+(as on the ATmega parts); parameter *CPU.MAP_REGS* = 0 leaves that range
+unmapped, as in the original core.
 
-	0x0000-0x001F  Reserved
+	0x0000-0x001F  Register file R0-R31
 	0x0020-0x00FF  I/O register
 	0x0100-0xFFFF  Data SRAM
 

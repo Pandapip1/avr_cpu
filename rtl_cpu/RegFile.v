@@ -11,7 +11,11 @@ module  RegFile (
     input   [4:0]   raddr_a,    //  Port A read address
     input   [4:0]   raddr_b,    //  Port B read address
     output  [15:0]  rdata_a,    //  Port A read data
-    output  [7:0]   rdata_b     //  Port B read data
+    output  [7:0]   rdata_b,    //  Port B read data
+    input   [4:0]   addr_m,     //  Data space mapped access address
+    input   [7:0]   wdata_m,    //  Data space mapped write data
+    input           we_m,       //  Data space mapped write enable
+    output  [7:0]   rdata_m     //  Data space mapped read data
 );
 
 //  Internal nets
@@ -33,6 +37,9 @@ assign  waddr_l = {waddr[4:1], 1'b0};
 assign  waddr_h = {waddr[4:1], 1'b1};
 
 always @(posedge clock) begin
+    if (we_m) begin
+        regf[addr_m] <= wdata_m;
+    end
     if (we_l) begin
         regf[waddr_l] <= wdata[7:0];
     end
@@ -54,5 +61,8 @@ assign  rdata_a = re_word              ? {rdata_a_h, rdata_a_l}
 
 //  Port B read
 assign  rdata_b = regf[raddr_b];
+
+//  Data space mapped read (registers at 0x0000-0x001F)
+assign  rdata_m = regf[addr_m];
 
 endmodule

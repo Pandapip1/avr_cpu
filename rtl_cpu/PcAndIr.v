@@ -50,6 +50,7 @@ wire        skp_2nd_det;
 wire        skp_cyc_end;
 reg         irq_det_1d;
 reg         irq_det_2d;
+reg [15:0]  irq_vec;
 
 //  Decoded Opcode Renaming
 `include "OpNumber.v"
@@ -90,7 +91,7 @@ end
 
 assign  pc_new_en = ~sy_reset & (tim_pc_en | cyc_end | skip_en) & ~irq_det;
 
-assign  pc_new = irq_det_2d ? irq_addr
+assign  pc_new = irq_det_2d ? irq_vec
                : (~skip_en & pc_jmp_en) ? pc_jmp_mx : pc_inc;
 
 assign  pc_inc = pc + 1'b1;
@@ -185,6 +186,11 @@ assign  irq_ret = op_reti & (cycle == 2'd2);
 always @(posedge clock) begin
     irq_det_1d <= irq_det;
     irq_det_2d <= irq_det_1d;
+end
+
+//  Vector taken at the acknowledge, so irq_addr may change after irq_ack
+always @(posedge clock) begin
+    irq_vec <= irq_det ? irq_addr : irq_vec;
 end
 
 endmodule

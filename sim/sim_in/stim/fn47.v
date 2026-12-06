@@ -13,6 +13,7 @@ initial begin: STIM
     while (!CPU.irq_ack) @(negedge clock);
     @(posedge clock);
     irq <= 0;
+    irq_addr <= 16'h0000;   //  the vector is taken at the acknowledge
 end
 initial begin
     repeat(1000) #20;

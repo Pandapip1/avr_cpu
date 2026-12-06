@@ -251,11 +251,12 @@ assign  mm_wdata = (mm_wd_pc_h ? pc[15:8] : 8'h00)
                  | (mm_wd_rf   ? rf_rdata : 8'h00)
                  | (mm_wd_bsc  ? bsc_ro   : 8'h00);
 
-assign  mm_wd_pc_h  = (op_call & (cycle == 2'd1))   //  CALL k
+//  Return address pushed low byte first (low byte at the higher address)
+assign  mm_wd_pc_l  = (op_call & (cycle == 2'd1))   //  CALL k
                     | (op_rcall & (cycle == 2'd0))  //  RCALL k
                     | (op_icall & (cycle == 2'd0)); //  ICALL
 
-assign  mm_wd_pc_l  = (op_call & (cycle == 2'd2))   //  CALL k
+assign  mm_wd_pc_h  = (op_call & (cycle == 2'd2))   //  CALL k
                     | (op_rcall & (cycle == 2'd1))  //  RCALL k
                     | (op_icall & (cycle == 2'd1)); //  ICALL
 

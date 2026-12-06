@@ -178,7 +178,8 @@ assign  skip_en = skp_1st | skp_2nd;
 //----------------------------------------------------------------------
 //  Interrupt
 //----------------------------------------------------------------------
-assign  irq_det = (irq & sr_if) & (cyc_end & ~skp_det);
+//  No interrupt at the end of RETI: one more instruction runs first
+assign  irq_det = (irq & sr_if) & (cyc_end & ~skp_det) & ~op_reti;
 assign  irq_ret = op_reti & (cycle == 2'd2);
 
 always @(posedge clock) begin

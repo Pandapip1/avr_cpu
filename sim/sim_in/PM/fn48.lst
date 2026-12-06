@@ -1,0 +1,47 @@
+//
+//AVRASM-compatible listing of fn48.asm (words assembled with GNU as)
+//
+                // ;------------------------------------------------
+                // ; test for one instruction after RETI
+                // ;------------------------------------------------
+                //     ; IRQ input is held high from the first store on. See testbench stimuli.
+@000000 940c
+@000001 0004    //     jmp  reset
+@000002 940c
+@000003 0110    //     jmp  hand1
+                // ;-------------------
+                // reset:
+@000004 e040    //     ldi  r20,0x00
+@000005 e050    //     ldi  r21,0x00
+@000006 9340
+@000007 0100    //     sts  0x0100,r20     ; start the interrupt request
+@000008 9478    //     sei
+@000009 9553    //     inc  r21            ; one instruction after SEI, then each RETI
+@00000a 9553    //     inc  r21
+@00000b 9553    //     inc  r21
+@00000c 9553    //     inc  r21
+@00000d 9553    //     inc  r21
+@00000e 9553    //     inc  r21
+@00000f 9553    //     inc  r21
+@000010 9553    //     inc  r21
+                // done:
+@000011 9340
+@000012 0100    //     sts  0x0100,r20     ; (handler runs) 0x05
+@000013 9350
+@000014 0101    //     sts  0x0101,r21     ; (inc after sei/reti) 0x05
+@000015 ef0f    //     ldi  r16,0xff
+@000016 9300
+@000017 ffff    //     sts  0xffff,r16
+                // halt:
+@000018 cfff    //     rjmp halt
+                // ;-------------------
+                //     .org 0x0110
+                // hand1:
+@000110 9543    //     inc  r20
+@000111 3045    //     cpi  r20,0x05
+@000112 f411    //     brne hret
+@000113 940c
+@000114 0011    //     jmp  done
+                // hret:
+@000115 9518    //     reti
+                // 

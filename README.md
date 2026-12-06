@@ -29,11 +29,14 @@ Interface
 	    output          io_we,      //  I/O register write enable
 	    output  [7:0]   io_wdata,   //  I/O register write data
 	    input           irq,        //  Interrupt request
-	    input   [15:0]  irq_addr    //  Interrupt vector address
+	    input   [15:0]  irq_addr,   //  Interrupt vector address
+	    output          irq_ack     //  Interrupt accepted (irq_addr taken)
 	);
 
 Indicate the expected connection. 
 Interrupt controller, I/O registers, and peripherals are created by the user.
+*irq_ack* is high for one clock when the core accepts the request at *irq_addr*;
+the interrupt controller clears that vector's flag on it.
 
 ![CPU connection diagram](cpu_connect.png)
 

@@ -20,7 +20,8 @@ module  CPU (
     output          io_we,      //  I/O register write enable
     output  [7:0]   io_wdata,   //  I/O register write data
     input           irq,        //  Interrupt request
-    input   [15:0]  irq_addr    //  Interrupt vector address
+    input   [15:0]  irq_addr,   //  Interrupt vector address
+    output          irq_ack     //  Interrupt accepted (irq_addr taken)
 );
 
 parameter   SP_RESET = 16'h4ff;     //  Stack Pointer Reset Value (RAMEND of the part)
@@ -361,5 +362,7 @@ SregAndSp #(.SP_RESET(SP_RESET)) SAS (
     .sr_tf      (sr_tf      ),  //  (o) Status register transfer bit
     .sr_if      (sr_if      )   //  (o) Status register interrupt flag
 );
+
+assign  irq_ack = irq_det;
 
 endmodule

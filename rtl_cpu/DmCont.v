@@ -38,8 +38,6 @@ module  DmCont (
     output              rf_we_m         //  Mapped register write enable
 );
 
-parameter   MAP_REGS = 1'b1;    //  Map R0-R31 to data space 0x0000-0x001F
-
 //----------------------------------------------------------------------
 //  Internal Nets
 //----------------------------------------------------------------------
@@ -165,7 +163,7 @@ assign  mm_post_op  = op_ldxi   //  LD   Rd,X+
 assign  mm_op = mm_pre_op | mm_post_op;
 
 //  Register File Mapped to 0x0000-0x001F
-assign  ac_rf_en = MAP_REGS & mm_op & (mm_addr[15:5] == 11'h000);
+assign  ac_rf_en = mm_op & (mm_addr[15:5] == 11'h000);
 assign  rf_addr_m = mm_addr[4:0];
 assign  rf_we_m = ac_rf_en & tim_dm_we;
 

@@ -52,8 +52,7 @@ Notices
 -------
 
 Data memory map is as follows. The register file is mapped at 0x0000-0x001F
-(as on the ATmega parts); parameter *CPU.MAP_REGS* = 0 leaves that range
-unmapped, as in the original core.
+(as on the ATmega parts).
 
 	0x0000-0x001F  Register file R0-R31
 	0x0020-0x00FF  I/O register

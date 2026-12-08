@@ -23,7 +23,6 @@ module  CPU (
     input   [15:0]  irq_addr    //  Interrupt vector address
 );
 
-parameter   MAP_REGS = 1'b1;        //  Map R0-R31 to data space 0x0000-0x001F
 
 //----------------------------------------------------------------------
 //  Internal Nets
@@ -247,7 +246,7 @@ PmCont PMC (
     .lpm_data_en(lpm_data_en)   //  (o) LPM instruction load data enable
 );
 
-DmCont #(.MAP_REGS(MAP_REGS)) DMC (
+DmCont DMC (
     .clock      (clock      ),  //  (i) Master clock
     .reset      (reset      ),  //  (i) Active high asynchronous reset
     .dm_rdata   (dm_rdata   ),  //  (i) Data SRAM read data
